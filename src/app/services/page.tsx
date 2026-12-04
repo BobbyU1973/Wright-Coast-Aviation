@@ -34,7 +34,7 @@ export default async function ServicesPage() {
       <section className="bg-white py-16">
         <div className="container-page max-w-4xl">
           <p className="text-sm font-bold uppercase text-[var(--sky)]">
-            Introductory Flight Experiences
+            Outer Banks Discovery Flights
           </p>
           <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">
             Fly in the place flight calls home.
