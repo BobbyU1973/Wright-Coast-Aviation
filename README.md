@@ -113,6 +113,14 @@ https://www.flightcircle.com/shop/80c1316b45c4
 The owner can update this URL from the dashboard if FlightCircle changes the
 booking link later.
 
+## Gallery videos
+
+Set `YOUTUBE_FEATURED_PLAYLIST` to a public YouTube playlist URL or ID and
+redeploy once. The Gallery displays the top three available videos in the
+playlist's order and refreshes the feed every few minutes. The channel owner
+can change the order in YouTube Studio. The current featured videos remain
+available as a fallback if the playlist is unset, empty, or unavailable.
+
 ## Vercel Deployment
 
 1. Push this project to GitHub.

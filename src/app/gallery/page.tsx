@@ -5,6 +5,7 @@ import { GalleryGrid } from "@/components/site/gallery-grid";
 import { getGalleryPhotos } from "@/lib/cms";
 import { createPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+import { getFeaturedVideos } from "@/lib/youtube-playlist";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Gallery",
@@ -16,7 +17,7 @@ export const metadata: Metadata = createPageMetadata({
 export const revalidate = 60;
 
 export default async function GalleryPage() {
-  const photos = await getGalleryPhotos();
+  const [photos, videos] = await Promise.all([getGalleryPhotos(), getFeaturedVideos()]);
 
   return (
     <main>
@@ -37,15 +38,15 @@ export default async function GalleryPage() {
 
       <section id="flight-videos" aria-labelledby="flight-videos-heading" className="scroll-mt-24 border-y border-[var(--line)] py-12 sm:py-16">
         <div className="container-page">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-            <h2 id="flight-videos-heading" className="text-3xl font-bold sm:text-4xl">
-              Flight videos
-            </h2>
+          <h2 id="flight-videos-heading" className="mb-6 text-3xl font-bold sm:text-4xl">
+            Flight videos
+          </h2>
+          <FlightVideoPreviews videos={videos} />
+          <div className="mt-6 flex justify-center">
             <ButtonAnchor href={siteConfig.social.youtube} variant="ghost">
-              See more on YouTube
+              See more videos here
             </ButtonAnchor>
           </div>
-          <FlightVideoPreviews />
         </div>
       </section>
 

@@ -3,18 +3,13 @@
 import { Play, X } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import type { VideoPreview } from "@/lib/youtube-playlist";
 
-const videos = [
-  { id: "RaEyu_3S_lw", title: "What a discovery flight looks like" },
-  { id: "xgljpECVZUc", title: "Your first flight lesson" },
-  { id: "SZUe9eKYMOc", title: "A wing-camera view of the Outer Banks" }
-] as const;
-
-export function FlightVideoPreviews() {
+export function FlightVideoPreviews({ videos }: { videos: VideoPreview[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [activeVideo, setActiveVideo] = useState<(typeof videos)[number] | null>(null);
+  const [activeVideo, setActiveVideo] = useState<VideoPreview | null>(null);
 
-  function play(video: (typeof videos)[number]) {
+  function play(video: VideoPreview) {
     setActiveVideo(video);
     dialog.current?.showModal();
   }
