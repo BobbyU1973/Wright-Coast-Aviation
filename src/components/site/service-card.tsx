@@ -2,9 +2,11 @@ import Image from "next/image";
 import { flightCircleServiceUrl } from "@/lib/flight-circle";
 import type { Service } from "@/lib/types";
 import { siteConfig } from "@/lib/site";
-import { serviceDescriptionParagraphs } from "@/lib/services";
+import { isApparelService, serviceDescriptionParagraphs } from "@/lib/services";
 
 export function ServiceCard({ service }: { service: Service }) {
+  const actionLabel = isApparelService(service) ? "Buy Now" : "Book Now";
+
   return (
     <article className="overflow-hidden rounded-[8px] border border-[var(--line)] bg-white soft-shadow">
       {service.image_url ? (
@@ -34,12 +36,12 @@ export function ServiceCard({ service }: { service: Service }) {
         </div>
         <a
           href={flightCircleServiceUrl(service.slug) ?? siteConfig.flightCircleUrl}
-          aria-label={`Book Now: ${service.title}`}
+          aria-label={`${actionLabel}: ${service.title}`}
           target="_blank"
           rel="noreferrer"
           className="focus-ring inline-flex w-fit rounded-[8px] border border-[var(--book)] bg-[var(--book)] px-4 py-2 text-sm font-bold !text-black hover:bg-[var(--book-hover)]"
         >
-          Book Now
+          {actionLabel}
         </a>
       </div>
     </article>
