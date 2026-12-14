@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { ButtonAnchor } from "@/components/site/button-anchor";
+import { FlightVideoPreviews } from "@/components/site/flight-video-previews";
 import { GalleryGrid } from "@/components/site/gallery-grid";
 import { getGalleryPhotos } from "@/lib/cms";
 import { createPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Gallery",
   description:
-    "View Wright Coast Aviation intro flight, flight training, aircraft, cockpit, and Manteo airport photos.",
+    "Watch Wright Coast Aviation discovery flight and training videos and browse aircraft, cockpit, and Manteo airport photos.",
   path: "/gallery"
 });
 
@@ -26,11 +29,23 @@ export default async function GalleryPage() {
             A closer look at where your Outer Banks flight begins.
           </h1>
           <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
-            Aircraft, cockpit, hangar, and training photos from Wright Coast
-            Aviation at Dare County Regional Airport in Manteo. Scroll through
-            the photo story on desktop, or browse down the page on mobile, then
-            open any photo for a larger view.
+            Watch discovery flights and training from the cockpit, then browse
+            aircraft and hangar photos from Dare County Regional Airport in Manteo.
           </p>
+        </div>
+      </section>
+
+      <section id="flight-videos" aria-labelledby="flight-videos-heading" className="scroll-mt-24 border-y border-[var(--line)] py-12 sm:py-16">
+        <div className="container-page">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <h2 id="flight-videos-heading" className="text-3xl font-bold sm:text-4xl">
+              Flight videos
+            </h2>
+            <ButtonAnchor href={siteConfig.social.youtube} variant="ghost">
+              See more on YouTube
+            </ButtonAnchor>
+          </div>
+          <FlightVideoPreviews />
         </div>
       </section>
 

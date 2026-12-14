@@ -1,3 +1,5 @@
+import { flightCircleShopUrl } from "@/lib/flight-circle";
+
 export const siteConfig = {
   name: process.env.NEXT_PUBLIC_BUSINESS_NAME || "Wright Coast Aviation",
   domain: "wrightcoastaviation.com",
@@ -5,7 +7,7 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://wrightcoastaviation.com",
   flightCircleUrl:
     process.env.NEXT_PUBLIC_FLIGHTCIRCLE_URL ||
-    "https://www.flightcircle.com/shop/80c1316b45c4",
+    flightCircleShopUrl,
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@wrightcoastaviation.com",
   phone: process.env.NEXT_PUBLIC_PHONE || "(336) 416-1834",

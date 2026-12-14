@@ -71,6 +71,9 @@ export default async function HomePage() {
         <div className="container-page grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
           <SectionHeading title={content.intro_heading}>
             <p>{content.intro_text}</p>
+            <ButtonLink href="/gallery#flight-videos" variant="ghost" className="mt-5">
+              Watch flight videos
+            </ButtonLink>
           </SectionHeading>
           <div className="grid gap-3 sm:grid-cols-3">
             {[
