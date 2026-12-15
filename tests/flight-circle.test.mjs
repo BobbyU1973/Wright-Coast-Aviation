@@ -27,6 +27,40 @@ test("unmatched SKUs and malformed quantities do not mask valid selections", () 
   assert.deepEqual(items.map(({ sku }) => sku), ["WCA-DF-POPULAR"]);
 });
 
+test("routes the full Meta catalog while preserving items that need a booking or inquiry", () => {
+  const expected = [
+    ["WCA-DF-INTRO", "4000031907", "$179"],
+    ["WCA-DF-POPULAR", "4000031913", "$219"],
+    ["WCA-DF-EXTENDED", "4000031914", "$259"],
+    ["WCA-DF-VIDEO", undefined, "$49"],
+    ["WCA-SPORT-FULL", "4000039358", "$3,855"],
+    ["WCA-PRIVATE-FULL", "4000039359", "$5,200"],
+    ["WCA-SPORT-SPRINT", "4000039360", "$1,590"],
+    ["WCA-PRIVATE-SPRINT", "4000039361", "$2,630"],
+    ["WCA-BLOCK-10", "4000031908", "$1,900"],
+    ["WCA-BLOCK-15", undefined, "$2,775"],
+    ["WCA-BLOCK-20", "4000031917", "$3,700"],
+    ["WCA-TEE", "4000038669", "$25"],
+    ["WCA-TANK", "4000038670", "$25"],
+    ["WCA-HOODIE", "4000038674", "$50"]
+  ];
+  const query = expected.map(([sku], index) => `${sku}:${index + 1}`).join(",");
+  const { items, hasUnmatchedItems } = parseMetaProducts(query);
+
+  assert.equal(hasUnmatchedItems, false);
+  assert.deepEqual(
+    items.map(({ sku, url, price, quantity }) => [sku, url, price, quantity]),
+    expected.map(([sku, id, price], index) => [
+      sku,
+      id ? `${flightCircleShopUrl}/${id}` : undefined,
+      price,
+      index + 1
+    ])
+  );
+  assert.equal(items.find((item) => item.sku === "WCA-DF-VIDEO")?.kind, "addon");
+  assert.equal(items.find((item) => item.sku === "WCA-BLOCK-15")?.kind, "unlisted");
+});
+
 test("services book their own Flight Circle items", () => {
   const expected = {
     "intro-flight-experience": "4000031907",

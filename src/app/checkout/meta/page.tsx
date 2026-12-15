@@ -6,7 +6,7 @@ import { parseMetaProducts } from "@/lib/flight-circle";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Discovery Flight Checkout",
+  title: "Wright Coast Aviation Shop Selections",
   robots: { index: false, follow: false }
 };
 
@@ -19,20 +19,21 @@ export default async function MetaCheckoutPage({
   const { items, hasUnmatchedItems } = parseMetaProducts(products);
   const couponCode = typeof coupon === "string" ? coupon.trim().slice(0, 80) : "";
   const [first] = items;
+  const hasDiscoveryFlight = items.some((item) => item.kind === "discovery");
 
-  if (items.length === 1 && first.quantity === 1 && !hasUnmatchedItems && !couponCode) {
+  if (first?.url && items.length === 1 && first.quantity === 1 && !hasUnmatchedItems && !couponCode) {
     redirect(first.url);
   }
 
   return (
     <main className="container-page max-w-3xl py-16">
-      <h1 className="text-4xl font-bold">Book your discovery flights</h1>
+      <h1 className="text-4xl font-bold">Your shop selections</h1>
 
       {items.length > 0 ? (
         <>
           <p className="mt-4 leading-7 text-[var(--muted)]">
-            Flight Circle handles each reservation separately. Open the booking page for
-            each flight you selected. For help scheduling several flights, call{" "}
+            Flight Circle handles bookings and purchases separately. Use the links below to
+            continue. For help with several items or reservations, call{" "}
             <a href={siteConfig.phoneHref} className="focus-ring font-bold underline">
               {siteConfig.phone}
             </a>.
@@ -55,7 +56,23 @@ export default async function MetaCheckoutPage({
                     From {item.price} · Requested quantity {item.quantity}
                   </p>
                 </div>
-                <ButtonAnchor href={item.url}>Book {item.name}</ButtonAnchor>
+                {item.url ? (
+                  <ButtonAnchor href={item.url}>
+                    {item.kind === "discovery" ? "Book" : "Buy"} {item.name}
+                  </ButtonAnchor>
+                ) : item.kind === "addon" ? (
+                  <div className="w-full space-y-3 text-[var(--muted)]">
+                    <p>Select Discovery Flight Video as an add-on when you book your discovery flight in Flight Circle.</p>
+                    {hasDiscoveryFlight ? null : (
+                      <ButtonLink href="/services">Choose a discovery flight</ButtonLink>
+                    )}
+                  </div>
+                ) : (
+                  <div className="w-full space-y-3 text-[var(--muted)]">
+                    <p>Contact Wright Coast Aviation for availability and purchase options for this item.</p>
+                    <ButtonLink href="/contact">Contact Wright Coast Aviation</ButtonLink>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -72,9 +89,9 @@ export default async function MetaCheckoutPage({
       ) : (
         <>
           <p className="mt-4 leading-7 text-[var(--muted)]">
-            Choose a discovery flight to open its Flight Circle booking page.
+            Browse Wright Coast Aviation’s flights, training packages, and apparel.
           </p>
-          <ButtonLink href="/services" className="mt-6">See discovery flights</ButtonLink>
+          <ButtonLink href="/services" className="mt-6">Browse flights and apparel</ButtonLink>
         </>
       )}
     </main>
