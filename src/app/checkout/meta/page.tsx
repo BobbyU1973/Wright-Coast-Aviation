@@ -60,17 +60,12 @@ export default async function MetaCheckoutPage({
                   <ButtonAnchor href={item.url}>
                     {item.kind === "discovery" ? "Book" : "Buy"} {item.name}
                   </ButtonAnchor>
-                ) : item.kind === "addon" ? (
+                ) : (
                   <div className="w-full space-y-3 text-[var(--muted)]">
                     <p>Select Discovery Flight Video as an add-on when you book your discovery flight in Flight Circle.</p>
                     {hasDiscoveryFlight ? null : (
                       <ButtonLink href="/services">Choose a discovery flight</ButtonLink>
                     )}
-                  </div>
-                ) : (
-                  <div className="w-full space-y-3 text-[var(--muted)]">
-                    <p>Contact Wright Coast Aviation for availability and purchase options for this item.</p>
-                    <ButtonLink href="/contact">Contact Wright Coast Aviation</ButtonLink>
                   </div>
                 )}
               </li>

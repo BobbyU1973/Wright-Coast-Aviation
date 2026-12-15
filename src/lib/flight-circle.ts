@@ -7,7 +7,7 @@ type CatalogProduct = {
   slug?: string;
 } & (
   | { kind: "discovery" | "training" | "apparel"; itemId: string }
-  | { kind: "addon" | "unlisted"; itemId?: never }
+  | { kind: "addon"; itemId?: never }
 );
 
 const catalog: CatalogProduct[] = [
@@ -79,7 +79,8 @@ const catalog: CatalogProduct[] = [
   },
   {
     sku: "WCA-BLOCK-15",
-    kind: "unlisted",
+    kind: "training",
+    itemId: "4000038651",
     name: "15 Hour Flight Block",
     price: "$2,775"
   },
