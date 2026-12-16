@@ -1,5 +1,8 @@
 import type { Service } from "@/lib/types";
 
+export const trainingTaxNote =
+  "North Carolina sales tax on the aircraft portion of training prices is added at checkout.";
+
 const apparelName =
   /\b(?:t[\s-]?shirt|tank[\s-]?top|hoodie|sweatshirt|hat|cap|apparel|merch|tee)\b/i;
 

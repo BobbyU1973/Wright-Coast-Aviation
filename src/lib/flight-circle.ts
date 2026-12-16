@@ -6,7 +6,7 @@ type CatalogProduct = {
   price: string;
   slug?: string;
 } & (
-  | { kind: "discovery" | "training" | "apparel"; itemId: string }
+  | { kind: "discovery" | "flight-block" | "training-package" | "apparel"; itemId: string }
   | { kind: "addon"; itemId?: never }
 );
 
@@ -43,35 +43,39 @@ const catalog: CatalogProduct[] = [
   },
   {
     sku: "WCA-SPORT-FULL",
-    kind: "training",
+    kind: "training-package",
+    slug: "sport-pilot-full-dual-intensive",
     itemId: "4000039358",
     name: "Sport Pilot Full Dual Intensive",
     price: "$3,855"
   },
   {
     sku: "WCA-PRIVATE-FULL",
-    kind: "training",
+    kind: "training-package",
+    slug: "private-pilot-full-dual-intensive",
     itemId: "4000039359",
     name: "Private Pilot Full Dual Intensive",
     price: "$5,200"
   },
   {
     sku: "WCA-SPORT-SPRINT",
-    kind: "training",
+    kind: "training-package",
+    slug: "sport-pilot-requirements-sprint",
     itemId: "4000039360",
     name: "Sport Pilot Requirements Sprint",
     price: "$1,590"
   },
   {
     sku: "WCA-PRIVATE-SPRINT",
-    kind: "training",
+    kind: "training-package",
+    slug: "private-pilot-requirements-sprint",
     itemId: "4000039361",
     name: "Private Pilot Requirements Sprint",
     price: "$2,630"
   },
   {
     sku: "WCA-BLOCK-10",
-    kind: "training",
+    kind: "flight-block",
     slug: "10-hour-flight-block",
     itemId: "4000031908",
     name: "10 Hour Flight Block",
@@ -79,14 +83,15 @@ const catalog: CatalogProduct[] = [
   },
   {
     sku: "WCA-BLOCK-15",
-    kind: "training",
+    kind: "flight-block",
+    slug: "15-hour-flight-block",
     itemId: "4000038651",
     name: "15 Hour Flight Block",
     price: "$2,775"
   },
   {
     sku: "WCA-BLOCK-20",
-    kind: "training",
+    kind: "flight-block",
     slug: "20-hour-flight-block",
     itemId: "4000031917",
     name: "20 Hour Flight Block",
@@ -125,6 +130,13 @@ function itemUrl(itemId: string) {
 export function flightCircleServiceUrl(slug: string) {
   const itemId = catalog.find((item) => item.slug === slug)?.itemId;
   return itemId ? itemUrl(itemId) : undefined;
+}
+
+export function flightCircleTrainingOffer(slug: string) {
+  const item = catalog.find((product) => product.slug === slug);
+  if (item?.kind === "flight-block" || item?.kind === "training-package") {
+    return { kind: item.kind, url: itemUrl(item.itemId) };
+  }
 }
 
 type MetaBookingItem = CatalogProduct & { quantity: number; url?: string };

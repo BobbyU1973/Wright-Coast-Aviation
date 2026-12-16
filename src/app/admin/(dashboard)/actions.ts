@@ -16,6 +16,7 @@ import {
 const publicPaths = [
   "/",
   "/services",
+  "/learn-to-fly",
   "/gallery",
   "/testimonials",
   "/faq",

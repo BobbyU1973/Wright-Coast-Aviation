@@ -69,24 +69,83 @@ export const sampleServices: Service[] = [
     title: "10 Hour Flight Block",
     slug: "10-hour-flight-block",
     description:
-      "A structured 10-hour flight training package designed to build consistency, confidence, and real progress in the aircraft.",
-    price_label: "$1950",
+      "A structured 10-hour flight training package designed to build consistency, confidence, and real progress in the aircraft.\n\nAircraft time only. Flight instruction is billed separately at $60/hr ($250/hr combined before tax).",
+    price_label: "$1,900",
     image_url: "/images/panel-view.jpg",
     is_featured: true,
     active: true,
     sort_order: 4
   },
   {
+    id: "fifteen-hour-flight-block",
+    title: "15 Hour Flight Block",
+    slug: "15-hour-flight-block",
+    description: "15 hours of aircraft time. Flight instruction is billed separately at $60/hr.",
+    price_label: "$2,775",
+    image_url: "/images/cockpit.jpeg",
+    is_featured: false,
+    active: true,
+    sort_order: 12
+  },
+  {
     id: "twenty-hour-flight-block",
     title: "20 Hour Flight Block",
     slug: "20-hour-flight-block",
     description:
-      "A 20-hour training package for students committed to consistent progression and long-term development as a pilot.",
-    price_label: "$3850",
+      "A 20-hour training package for students committed to consistent progression and long-term development as a pilot.\n\nAircraft time only. Flight instruction is billed separately at $60/hr ($245/hr combined before tax).",
+    price_label: "$3,700",
     image_url: "/images/student-plane.jpg",
     is_featured: true,
     active: true,
     sort_order: 5
+  },
+  {
+    id: "sport-pilot-full-dual-intensive",
+    title: "Sport Pilot Full Dual Intensive",
+    slug: "sport-pilot-full-dual-intensive",
+    description:
+      "15 hours of flight instruction in the Cessna 172 and 3 hours of ground briefings covering the dual requirements for the Sport Pilot certificate.",
+    price_label: "$3,855",
+    image_url: "/images/ramp-new-plane.jpg",
+    is_featured: false,
+    active: true,
+    sort_order: 13
+  },
+  {
+    id: "private-pilot-full-dual-intensive",
+    title: "Private Pilot Full Dual Intensive",
+    slug: "private-pilot-full-dual-intensive",
+    description:
+      "20 hours of flight instruction and 5 hours of ground briefings, including cross-country, night, and simulated instrument training.",
+    price_label: "$5,200",
+    image_url: "/images/student-plane.jpg",
+    is_featured: false,
+    active: true,
+    sort_order: 14
+  },
+  {
+    id: "sport-pilot-requirements-sprint",
+    title: "Sport Pilot Requirements Sprint",
+    slug: "sport-pilot-requirements-sprint",
+    description:
+      "6 hours of flight instruction and 2 hours of ground briefings for students with remaining Sport Pilot dual requirements. A logbook review is required.",
+    price_label: "$1,590",
+    image_url: "/images/panel-view.jpg",
+    is_featured: false,
+    active: true,
+    sort_order: 15
+  },
+  {
+    id: "private-pilot-requirements-sprint",
+    title: "Private Pilot Requirements Sprint",
+    slug: "private-pilot-requirements-sprint",
+    description:
+      "10 hours of flight instruction and 3 hours of ground briefings for remaining cross-country, night, and simulated instrument requirements. A logbook review is required.",
+    price_label: "$2,630",
+    image_url: "/images/flight-extra.jpg",
+    is_featured: false,
+    active: true,
+    sort_order: 16
   }
 ];
 

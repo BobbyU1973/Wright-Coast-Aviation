@@ -4,8 +4,7 @@ import { FlightVideoPreviews } from "@/components/site/flight-video-previews";
 import { GalleryGrid } from "@/components/site/gallery-grid";
 import { getGalleryPhotos } from "@/lib/cms";
 import { createPageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site";
-import { getFeaturedVideos } from "@/lib/youtube-playlist";
+import { featuredPlaylistUrl, getFeaturedVideos } from "@/lib/youtube-playlist";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Gallery",
@@ -43,7 +42,7 @@ export default async function GalleryPage() {
           </h2>
           <FlightVideoPreviews videos={videos} />
           <div className="mt-6 flex justify-center">
-            <ButtonAnchor href={siteConfig.social.youtube} variant="ghost">
+            <ButtonAnchor href={featuredPlaylistUrl} variant="ghost">
               See more videos here
             </ButtonAnchor>
           </div>

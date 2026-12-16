@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { flightCircleServiceUrl, flightCircleShopUrl, parseMetaProducts } from "../src/lib/flight-circle.ts";
+import {
+  flightCircleServiceUrl,
+  flightCircleShopUrl,
+  flightCircleTrainingOffer,
+  parseMetaProducts
+} from "../src/lib/flight-circle.ts";
 
 test("Colin's Meta cart keeps both mapped products and their quantities", () => {
   const products = new URLSearchParams("products=WCA-DF-POPULAR%3A4%2CWCA-DF-INTRO%3A2");
@@ -66,7 +71,12 @@ test("services book their own Flight Circle items", () => {
     "intro-flight-experience-most-popular": "4000031913",
     "extended-flight-experience": "4000031914",
     "10-hour-flight-block": "4000031908",
+    "15-hour-flight-block": "4000038651",
     "20-hour-flight-block": "4000031917",
+    "sport-pilot-full-dual-intensive": "4000039358",
+    "private-pilot-full-dual-intensive": "4000039359",
+    "sport-pilot-requirements-sprint": "4000039360",
+    "private-pilot-requirements-sprint": "4000039361",
     "wright-coast-aviation-t-shirt": "4000038669",
     "wright-coast-aviation-tank-top": "4000038670",
     "wright-coast-aviation-hoodie": "4000038674"
@@ -76,5 +86,14 @@ test("services book their own Flight Circle items", () => {
     assert.equal(flightCircleServiceUrl(slug), `${flightCircleShopUrl}/${id}`);
   }
 
+  assert.deepEqual(flightCircleTrainingOffer("15-hour-flight-block"), {
+    kind: "flight-block",
+    url: `${flightCircleShopUrl}/4000038651`
+  });
+  assert.deepEqual(flightCircleTrainingOffer("sport-pilot-full-dual-intensive"), {
+    kind: "training-package",
+    url: `${flightCircleShopUrl}/4000039358`
+  });
+  assert.equal(flightCircleTrainingOffer("intro-flight-experience"), undefined);
   assert.equal(flightCircleServiceUrl("another-service"), undefined);
 });

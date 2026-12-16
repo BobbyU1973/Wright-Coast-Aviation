@@ -115,11 +115,12 @@ booking link later.
 
 ## Gallery videos
 
-Set `YOUTUBE_FEATURED_PLAYLIST` to a public YouTube playlist URL or ID and
-redeploy once. The Gallery displays the top three available videos in the
-playlist's order and refreshes the feed every few minutes. The channel owner
-can change the order in YouTube Studio. The current featured videos remain
-available as a fallback if the playlist is unset, empty, or unavailable.
+The Gallery previews the first three available videos from the Wright Coast
+Aviation playlist in playlist order. Set `YOUTUBE_FEATURED_PLAYLIST` to a public
+YouTube playlist URL or ID and redeploy to use another playlist. The gallery
+link opens the same playlist. The channel owner can reorder videos in YouTube
+Studio. The gallery refreshes the feed every few minutes and uses fallback
+previews if the playlist is empty or unavailable.
 
 ## Vercel Deployment
 

@@ -4,7 +4,10 @@ import { ButtonAnchor } from "@/components/site/button-anchor";
 import { ButtonLink } from "@/components/site/button-link";
 import { JsonLd } from "@/components/site/json-ld";
 import { SectionHeading } from "@/components/site/section-heading";
+import { getServices } from "@/lib/cms";
+import { flightCircleTrainingOffer } from "@/lib/flight-circle";
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
+import { serviceDescriptionParagraphs, sortServicesByPrice, trainingTaxNote } from "@/lib/services";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
@@ -89,7 +92,24 @@ const reasons = [
   "Students who've soloed and earned their wings here — see them in our Gallery"
 ];
 
-export default function LearnToFlyPage() {
+export default async function LearnToFlyPage() {
+  const trainingOffers = sortServicesByPrice(await getServices()).flatMap((service) => {
+    const offer = flightCircleTrainingOffer(service.slug);
+    return offer ? [{ service, ...offer }] : [];
+  });
+  const pricingGroups = [
+    {
+      title: "Flight blocks",
+      columns: "lg:grid-cols-3",
+      offers: trainingOffers.filter(({ kind }) => kind === "flight-block")
+    },
+    {
+      title: "Training packages",
+      columns: "lg:grid-cols-2",
+      offers: trainingOffers.filter(({ kind }) => kind === "training-package")
+    }
+  ].filter(({ offers }) => offers.length > 0);
+
   return (
     <main>
       <JsonLd
@@ -211,32 +231,35 @@ export default function LearnToFlyPage() {
               What it costs.
             </h2>
             <p className="mt-4 text-lg leading-8 text-white/75">
-              No surprises. Choose the flight block that matches your training
-              pace, then add instruction when you fly with your instructor.
+              Choose a flight block for aircraft time or a training package
+              that includes aircraft time and instruction for the hours listed.
             </p>
+            <p className="mt-3 leading-7 text-white/75">{trainingTaxNote}</p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <article className="rounded-[8px] border border-white/15 bg-white/7 p-6">
-              <p className="text-sm font-bold uppercase text-[var(--sun)]">
-                10-hour flight block
-              </p>
-              <p className="mt-3 text-4xl font-bold">$1,900</p>
-              <p className="mt-3 leading-7 text-white/75">
-                Aircraft time; instruction billed separately at $60/hr ($250/hr
-                all-in when flying with an instructor).
-              </p>
-            </article>
-            <article className="rounded-[8px] border border-white/15 bg-white/7 p-6">
-              <p className="text-sm font-bold uppercase text-[var(--sun)]">
-                20-hour flight block
-              </p>
-              <p className="mt-3 text-4xl font-bold">$3,700</p>
-              <p className="mt-3 leading-7 text-white/75">
-                Aircraft time; $245/hr all-in when flying with an instructor.
-              </p>
-            </article>
-          </div>
+          {pricingGroups.map(({ title, columns, offers }) => (
+            <div key={title} className="mt-10">
+              <h3 className="text-2xl font-bold">{title}</h3>
+              <div className={`mt-5 grid gap-5 md:grid-cols-2 ${columns}`}>
+                {offers.map(({ service, url }) => (
+                  <article key={service.id} className="flex flex-col rounded-[8px] border border-white/15 bg-white/7 p-6">
+                    <h4 className="text-lg font-bold text-[var(--sun)]">{service.title}</h4>
+                    <p className="mt-3 text-3xl font-bold">{service.price_label || "By request"}</p>
+                    <div className="mt-3 space-y-3 leading-7 text-white/75">
+                      {serviceDescriptionParagraphs(service.description).map((paragraph, index) => (
+                        <p key={index}>{paragraph}</p>
+                      ))}
+                    </div>
+                    <div className="mt-auto pt-5">
+                      <ButtonAnchor href={url}>
+                        Book Now<span className="sr-only"> {service.title}</span>
+                      </ButtonAnchor>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
 
           <div className="mt-6 grid gap-3 rounded-[8px] border border-white/15 bg-white/7 p-6 text-white/80 sm:grid-cols-3">
             <p>Solo flight time is aircraft cost only.</p>

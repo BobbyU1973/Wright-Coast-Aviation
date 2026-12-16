@@ -26,6 +26,9 @@ export function youtubePlaylistId(value: string) {
   return undefined;
 }
 
+const featuredPlaylistId = youtubePlaylistId(process.env.YOUTUBE_FEATURED_PLAYLIST ?? "") ?? "PLHVZcTbHKjwM";
+export const featuredPlaylistUrl = `https://www.youtube.com/playlist?list=${featuredPlaylistId}`;
+
 const xmlEntities: Record<string, string> = {
   amp: "&",
   apos: "'",
@@ -60,11 +63,8 @@ export function firstPlaylistPreviews(xml: string) {
 }
 
 export async function getFeaturedVideos() {
-  const playlistId = youtubePlaylistId(process.env.YOUTUBE_FEATURED_PLAYLIST ?? "");
-  if (!playlistId) return defaultVideos;
-
   const feed = new URL("https://www.youtube.com/feeds/videos.xml");
-  feed.searchParams.set("playlist_id", playlistId);
+  feed.searchParams.set("playlist_id", featuredPlaylistId);
 
   try {
     const response = await fetch(feed, {
