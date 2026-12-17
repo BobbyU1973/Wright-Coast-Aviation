@@ -14,7 +14,7 @@ const variantStyles = {
   secondary:
     "bg-white text-[var(--charcoal)] hover:bg-[#edf8ff] border-white",
   dark:
-    "bg-[var(--charcoal)] text-white hover:bg-[#24313b] border-[var(--charcoal)]",
+    "bg-[var(--charcoal)] text-white! hover:bg-[#24313b] border-[var(--charcoal)]",
   ghost:
     "bg-transparent text-[var(--foreground)] hover:bg-[#e8f4fb] border-[var(--line)]"
 };
