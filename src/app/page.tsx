@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ButtonAnchor } from "@/components/site/button-anchor";
 import { ButtonLink } from "@/components/site/button-link";
+import { HeroBackgroundVideo } from "@/components/site/hero-background-video";
 import { JsonLd } from "@/components/site/json-ld";
 import { SectionHeading } from "@/components/site/section-heading";
 import { TestimonialCard } from "@/components/site/testimonial-card";
@@ -37,6 +38,7 @@ export default async function HomePage() {
           sizes="100vw"
           className="object-cover"
         />
+        <HeroBackgroundVideo />
         <div className="hero-overlay absolute inset-0" />
         <div className="container-page relative z-10 flex min-h-[78svh] items-center py-16">
           <div className="fade-up max-w-3xl text-white">
