@@ -29,18 +29,20 @@ export default async function HomePage() {
         data={serviceJsonLd(services.filter((service) => !isApparelService(service)))}
       />
 
-      <section className="relative min-h-[78svh] overflow-hidden">
-        <Image
-          src="/images/wca-homepage-video-poster.jpg"
-          alt="A Wright Coast Aviation aircraft in flight over the Outer Banks"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <HeroBackgroundVideo />
-        <div className="hero-overlay absolute inset-0" />
-        <div className="container-page relative z-10 flex min-h-[78svh] items-center py-16">
+      <section className="relative overflow-hidden bg-[var(--navy)] lg:min-h-[78svh]">
+        <div className="relative aspect-video w-full overflow-hidden lg:absolute lg:inset-0 lg:aspect-auto">
+          <Image
+            src="/images/wca-homepage-video-poster.jpg"
+            alt="A Wright Coast Aviation aircraft in flight over the Outer Banks"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <HeroBackgroundVideo />
+        </div>
+        <div className="hero-overlay absolute inset-0 hidden lg:block" />
+        <div className="container-page relative z-10 flex items-center py-8 lg:min-h-[78svh] lg:py-16">
           <div className="fade-up max-w-3xl text-white">
             <Image
               src="/brand/wright-coast-aviation-logo-display.png"
@@ -48,18 +50,18 @@ export default async function HomePage() {
               width={300}
               height={255}
               priority
-              className="mb-5 h-[116px] w-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.38)] sm:h-[148px]"
+              className="mb-5 hidden h-[148px] w-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.38)] lg:block"
             />
             <p className="text-sm font-bold uppercase text-[var(--sun)]">
               {content.hero_eyebrow}
             </p>
-            <h1 className="mt-4 text-4xl font-bold leading-tight sm:text-6xl">
+            <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:mt-4 lg:text-6xl">
               {content.hero_headline}
             </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-8 text-white/88 sm:text-xl">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-white/88 sm:text-lg lg:mt-5 lg:text-xl lg:leading-8">
               {content.hero_subheadline}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-8">
               <ButtonAnchor href={content.flightcircle_url}>
                 {content.primary_cta_label}
               </ButtonAnchor>
