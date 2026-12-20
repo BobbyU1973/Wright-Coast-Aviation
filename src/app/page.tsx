@@ -31,8 +31,8 @@ export default async function HomePage() {
 
       <section className="relative min-h-[78svh] overflow-hidden">
         <Image
-          src="/images/obx-coast.jpg"
-          alt="Aerial view of the Outer Banks coastline"
+          src="/images/wca-homepage-video-poster.jpg"
+          alt="A Wright Coast Aviation aircraft in flight over the Outer Banks"
           fill
           priority
           sizes="100vw"
